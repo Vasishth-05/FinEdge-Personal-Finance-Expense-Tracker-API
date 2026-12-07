@@ -245,4 +245,8 @@ The tests replace the database and the JWT check with mocks, so they run without
 
 ## Troubleshooting
 
-**`querySrv EBADRESP` when starting the server:** on some networks Node cannot resolve the `mongodb+srv://` address through the local DNS server, even though the cluster is reachable. Try a different network, or point Node at a public DNS server before connecting, for example `require('dns').setServers(['8.8.8.8'])` at the top of `server.js`.
+**`querySrv EBADRESP` when starting the server:** on some networks Node cannot resolve the `mongodb+srv://` address through the local DNS server, even though the cluster is reachable. Add this line to your `.env` so Node uses public DNS servers, then restart:
+
+```
+DNS_SERVERS=8.8.8.8,1.1.1.1
+```
