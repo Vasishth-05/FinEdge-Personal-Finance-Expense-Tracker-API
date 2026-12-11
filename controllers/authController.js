@@ -107,9 +107,9 @@ const getUserById = async (req,res,next) => {
         
         const id = req.params.id;
 
-        const findUserById = await User.findById(id)
+        const user = await User.findById(id)
 
-        if(!findUserById){
+        if(!user){
             return res.status(404).json({
                 message: 'User not found'
             })
@@ -122,7 +122,7 @@ const getUserById = async (req,res,next) => {
                 name: user.name,
                 email: user.email
             }
-        })
+        })   
 
     } catch (error) {
         next(error)
@@ -133,9 +133,19 @@ const updateUserById = async(req,res,next) => {
     try {
         const id = req.params.id;
 
-        const updateUser = await User.findByIdAndUpdate(id);
+        const user = await User.findByIdAndUpdate(
+            id,
+            {
+                name: req.body.name,
+                email:req.body.email
+            },
+            {
+                new:true,
+                runValidators:true
+            }
+        );
 
-        if(!updateUser){
+        if(!user){
                 return res.status(404).json({
                     message: 'User not found'
                 })
