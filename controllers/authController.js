@@ -3,9 +3,9 @@ const bcrypt = require('bcrypt')
 const User = require('../models/userModel')
 const jwt = require('jsonwebtoken')
 
-const register = async (req,res) => {
+const register = async (req,res,next) => {
     try {
-        const {name,email,password} = req.body;
+        const {name,email,password} = req.body || {};
 
         if(!name||!email||!password){
             return res.status(400).json({
@@ -42,19 +42,13 @@ const register = async (req,res) => {
             }
         })
     } catch (error) {
-        
-        console.error('Server error:', error.message);
-
-        return res.status(500).json({
-            message: 'Internal server error'
-        });
-
+        next(error) // send the error to the global errorHandler instead of stopping the server
     }
 }
 
-const login = async (req,res) => {
+const login = async (req,res,next) => {
     try {
-        const {name,email,password} = req.body;
+        const {name,email,password} = req.body || {};
 
         if(!name||!email||!password){
             return res.status(400).json({
@@ -104,17 +98,11 @@ const login = async (req,res) => {
             }
         })
     } catch (error) {
-        
-        console.error('Server error:', error.message);
-
-        return res.status(500).json({
-            message: 'Internal server error'
-        });
-
+        next(error)
     }
 }
 
-const getUserById = async (req,res) => {
+const getUserById = async (req,res,next) => {
     try {
         
         const id = req.params.id;
@@ -137,15 +125,11 @@ const getUserById = async (req,res) => {
         })   
 
     } catch (error) {
-        console.error('Server error:', error.message);
-
-        return res.status(500).json({
-            message: 'Internal server error'
-        });
+        next(error)
     }
 }
 
-const updateUserById = async(req,res) => {
+const updateUserById = async(req,res,next) => {
     try {
         const id = req.params.id;
 
@@ -177,11 +161,7 @@ const updateUserById = async(req,res) => {
         })
 
     } catch (error) {
-        console.error('Server error:', error.message);
-
-        return res.status(500).json({
-            message: 'Internal server error'
-        });
+        next(error)
     }
 
 }
